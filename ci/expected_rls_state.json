@@ -361,8 +361,14 @@
     "vein_auth_shots": [
       "vein_auth_shots_tenant"
     ],
+    "vein_device_exclusions": [
+      "vein_device_exclusions_tenant"
+    ],
     "vein_device_records": [
       "vein_device_records_tenant"
+    ],
+    "vein_enroll_collision_notices": [
+      "vein_enroll_collision_notices_tenant"
     ],
     "vein_enroll_events": [
       "vein_enroll_events_tenant"
@@ -581,10 +587,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 118,
+  "table_count": 120,
   "tables": [
     {
-      "count": 21,
+      "count": 23,
       "names": [
         "bp_notify_settings",
         "cam_camera_devices",
@@ -606,7 +612,9 @@
         "tenko_offices",
         "tenko_settings",
         "vein_auth_judgments",
-        "vein_device_records"
+        "vein_device_exclusions",
+        "vein_device_records",
+        "vein_enroll_collision_notices"
       ],
       "policies": [
         {

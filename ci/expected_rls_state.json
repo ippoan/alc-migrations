@@ -373,6 +373,9 @@
     "vein_enroll_events": [
       "vein_enroll_events_tenant"
     ],
+    "vein_record_trims": [
+      "vein_record_trims_tenant"
+    ],
     "vein_templates": [
       "tenant_isolation_vein_templates"
     ],
@@ -587,10 +590,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 120,
+  "table_count": 121,
   "tables": [
     {
-      "count": 23,
+      "count": 24,
       "names": [
         "bp_notify_settings",
         "cam_camera_devices",
@@ -614,7 +617,8 @@
         "vein_auth_judgments",
         "vein_device_exclusions",
         "vein_device_records",
-        "vein_enroll_collision_notices"
+        "vein_enroll_collision_notices",
+        "vein_record_trims"
       ],
       "policies": [
         {

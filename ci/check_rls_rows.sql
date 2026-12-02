@@ -39,7 +39,7 @@
 --   * 外部キーの列       — 親の表の、同じテナントの行 (親 → 子の順は、入る表が増えなくなるまで繰り返す)。
 --                          外部キーは 1 列のものと、(tenant_id, <列>) の複合 (migration 172) のものを見る
 --   * CHECK が「列 = ANY (ARRAY[値, …])」(列 IN (…)) の列 — 許される値の 1 つめ
---   * それ以外           — 型から作る (text は乱数、uuid は生成、数値は 1、…)
+--   * それ以外           — 型から作る (text は乱数、uuid は生成、数値は 1、配列は空、…)
 -- 複数の列にまたがる CHECK は上の規則で満たせないので、その表だけ「種」(列と値の指定) を持つ。
 -- いま 10 表。表を足して seed の違反が出たら、まず規則で入らないかを考え、だめなら種を足す:
 --   * users             — user_has_provider (google_sub / lineworks_id / line_user_id のどれかが要る)
@@ -229,6 +229,7 @@ BEGIN
                 WHEN c.typ IN ('timestamp with time zone', 'timestamp without time zone') THEN 'now()'
                 WHEN c.typ IN ('json', 'jsonb') THEN format('%L::%s', '{}', c.typ)
                 WHEN c.typ = 'bytea' THEN $$'\x00'::bytea$$
+                WHEN c.typ LIKE '%[]' THEN format('%L::%s', '{}', c.typ)
             END;
             IF v IS NULL THEN
                 RAISE EXCEPTION '列 % の型 % の値を作る規則が無い', c.col, c.typ;

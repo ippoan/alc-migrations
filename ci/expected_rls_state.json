@@ -9,6 +9,9 @@
     "api_tokens": [
       "tenant_isolation"
     ],
+    "biometric_consents": [
+      "biometric_consents_tenant"
+    ],
     "bot_configs": [
       "tenant_isolation"
     ],
@@ -590,11 +593,12 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 121,
+  "table_count": 122,
   "tables": [
     {
-      "count": 24,
+      "count": 25,
       "names": [
+        "biometric_consents",
         "bp_notify_settings",
         "cam_camera_devices",
         "cam_clips",

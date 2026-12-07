@@ -370,6 +370,9 @@
     "vein_device_exclusions": [
       "vein_device_exclusions_tenant"
     ],
+    "vein_device_record_history": [
+      "vein_device_record_history_tenant"
+    ],
     "vein_device_records": [
       "vein_device_records_tenant"
     ],
@@ -596,10 +599,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 123,
+  "table_count": 124,
   "tables": [
     {
-      "count": 26,
+      "count": 27,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -624,6 +627,7 @@
         "tenko_settings",
         "vein_auth_judgments",
         "vein_device_exclusions",
+        "vein_device_record_history",
         "vein_device_records",
         "vein_enroll_collision_notices",
         "vein_record_trims"

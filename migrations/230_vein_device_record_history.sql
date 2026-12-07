@@ -2,7 +2,7 @@
 --
 -- モジュールの覚え (学習記録) から本人と確かめた件を選び、端末の記録 (vein_device_records) を入れ替える。
 -- vein_device_records は上書き (upsert) なので前の記録が残らない。入れ替える前に配っていた記録と、
--- 送られてきた覚え込みの記録を、ここへ 1 行ずつ足して残す。
+-- 送られてきた覚え込みの記録と、そこから本人の件と選んだ 1 件ずつの記録を、ここへ足して残す。
 -- 追記だけの表 (もとの記録もずっと保存する): alc_api_app に UPDATE / DELETE を渡さず、
 -- alc_api_rt (158 の既定の権限で付く) も含めて書き換え・削除は trigger で拒む (tenko_identity_events (221) と同じ形)。
 -- RLS は vein_record_trims (224) と同じ形 (テナントで分ける)。
@@ -14,9 +14,11 @@ CREATE TABLE alc_api.vein_device_record_history (
     -- 記録を配る端末 (X-Device-Id と同じ値)
     device_id TEXT NOT NULL
         CONSTRAINT vein_device_record_history_device_id_check CHECK (char_length(device_id) BETWEEN 1 AND 64),
-    -- previous = 入れ替える前に配っていた記録 / study = 送られてきた覚え込みの記録
+    -- previous = 入れ替える前に配っていた記録 / study = 送られてきた覚え込みの記録 /
+    -- accepted = サーバーが本人の件と選んだ覚えの 1 件だけの記録 (共通の記録 vein_templates には足さず、
+    -- 他の端末で一から登録するときの候補として取っておく)
     kind TEXT NOT NULL
-        CONSTRAINT vein_device_record_history_kind_check CHECK (kind IN ('previous', 'study')),
+        CONSTRAINT vein_device_record_history_kind_check CHECK (kind IN ('previous', 'study', 'accepted')),
     -- 記録 (base64)
     record TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),

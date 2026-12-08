@@ -288,6 +288,9 @@
     "tenko_office_managers": [
       "tenko_office_managers_tenant"
     ],
+    "tenko_office_sources": [
+      "tenko_office_sources_tenant"
+    ],
     "tenko_offices": [
       "tenko_offices_tenant"
     ],
@@ -599,10 +602,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 124,
+  "table_count": 125,
   "tables": [
     {
-      "count": 27,
+      "count": 28,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -623,6 +626,7 @@
         "tenko_office_carins_bases",
         "tenko_office_devices",
         "tenko_office_managers",
+        "tenko_office_sources",
         "tenko_offices",
         "tenko_settings",
         "vein_auth_judgments",

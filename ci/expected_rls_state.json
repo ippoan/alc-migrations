@@ -840,9 +840,10 @@
       ]
     },
     {
-      "count": 3,
+      "count": 4,
       "names": [
         "notify_documents",
+        "notify_groups",
         "notify_line_configs",
         "notify_recipients"
       ],
@@ -1383,59 +1384,6 @@
     {
       "count": 1,
       "names": [
-        "notify_groups"
-      ],
-      "policies": [
-        {
-          "command": "DELETE",
-          "permissive": true,
-          "roles": [
-            "public"
-          ],
-          "using": "(tenant_id = (current_setting('app.current_tenant_id'::text, true))::uuid)",
-          "with_check": null
-        },
-        {
-          "command": "INSERT",
-          "permissive": true,
-          "roles": [
-            "public"
-          ],
-          "using": null,
-          "with_check": "(tenant_id = (current_setting('app.current_tenant_id'::text, true))::uuid)"
-        },
-        {
-          "command": "SELECT",
-          "permissive": true,
-          "roles": [
-            "public"
-          ],
-          "using": "(tenant_id = (current_setting('app.current_tenant_id'::text, true))::uuid)",
-          "with_check": null
-        },
-        {
-          "command": "UPDATE",
-          "permissive": true,
-          "roles": [
-            "public"
-          ],
-          "using": "(tenant_id = (current_setting('app.current_tenant_id'::text, true))::uuid)",
-          "with_check": null
-        }
-      ],
-      "rls_enabled": true,
-      "rls_forced": true,
-      "runtime_role_can_act_as_owner": false,
-      "runtime_role_privileges": [
-        "SELECT",
-        "INSERT",
-        "UPDATE",
-        "DELETE"
-      ]
-    },
-    {
-      "count": 1,
-      "names": [
         "notify_recipient_groups"
       ],
       "policies": [
@@ -1468,7 +1416,7 @@
         }
       ],
       "rls_enabled": true,
-      "rls_forced": true,
+      "rls_forced": false,
       "runtime_role_can_act_as_owner": false,
       "runtime_role_privileges": [
         "SELECT",

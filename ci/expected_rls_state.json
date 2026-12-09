@@ -303,6 +303,9 @@
     "tenko_record_judgments": [
       "tenant_isolation_tenko_record_judgments"
     ],
+    "tenko_record_locations": [
+      "tenko_record_locations_tenant"
+    ],
     "tenko_records": [
       "tenant_isolation_tenko_records"
     ],
@@ -608,10 +611,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 127,
+  "table_count": 128,
   "tables": [
     {
-      "count": 30,
+      "count": 31,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -636,6 +639,7 @@
         "tenko_office_managers",
         "tenko_office_sources",
         "tenko_offices",
+        "tenko_record_locations",
         "tenko_settings",
         "vein_auth_judgments",
         "vein_device_exclusions",

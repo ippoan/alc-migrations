@@ -239,6 +239,9 @@
       "tenant_isolation"
     ],
     "tenants": [],
+    "tenko_book_shift_overrides": [
+      "tenko_book_shift_overrides_tenant"
+    ],
     "tenko_call_drivers": [
       "tenko_call_drivers_delete",
       "tenko_call_drivers_insert",
@@ -602,10 +605,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 125,
+  "table_count": 126,
   "tables": [
     {
-      "count": 28,
+      "count": 29,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -617,6 +620,7 @@
         "leave_grants",
         "leave_opening",
         "leave_pages",
+        "tenko_book_shift_overrides",
         "tenko_companies",
         "tenko_company_filing_settings",
         "tenko_consignments",

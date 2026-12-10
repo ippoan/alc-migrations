@@ -9,15 +9,16 @@ CREATE TABLE alc_api.vein_template_history (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     tenant_id UUID NOT NULL,
     employee_id UUID NOT NULL,
-    -- 何で書き換えたか: filled = 照合の覚えで足した / trimmed = 管理者が本を抜いた / restored = 管理者が元に戻した
+    -- 何で書き換えたか: auto_filled = 照合の覚えで自動で足した (本人の承認済みの記録に合格し、他の誰とも合わない件だけ。
+    -- 端末ごとの記録の自動承認と同じ線で、承認は変えない) / trimmed = 管理者が本を抜いた / restored = 管理者が元に戻した
     kind TEXT NOT NULL
-        CONSTRAINT vein_template_history_kind_check CHECK (kind IN ('filled', 'trimmed', 'restored')),
+        CONSTRAINT vein_template_history_kind_check CHECK (kind IN ('auto_filled', 'trimmed', 'restored')),
     -- 書き換える前の記録 (base64)
     record TEXT NOT NULL,
     -- 書き換える前の記録の版 (vein_templates.updated_at)
     record_updated_at TIMESTAMPTZ NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    -- 書き換えた管理者のログインの user_id (照合の覚えで足したときは NULL。社員 ID ではない)
+    -- 書き換えた管理者のログインの user_id (auto_filled のときは NULL。社員 ID ではない)
     created_by_user_id UUID NULL,
     -- ON DELETE CASCADE にしない: 社員の行が消えても履歴が一緒に消える経路を作らない
     CONSTRAINT vein_template_history_employee_id_fkey FOREIGN KEY (tenant_id, employee_id)

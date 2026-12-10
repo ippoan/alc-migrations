@@ -406,6 +406,9 @@
     "vein_study_check_events": [
       "vein_study_check_events_tenant"
     ],
+    "vein_template_history": [
+      "vein_template_history_tenant"
+    ],
     "vein_templates": [
       "tenant_isolation_vein_templates"
     ],
@@ -632,10 +635,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 131,
+  "table_count": 132,
   "tables": [
     {
-      "count": 32,
+      "count": 33,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -668,7 +671,8 @@
         "vein_device_record_history",
         "vein_device_records",
         "vein_enroll_collision_notices",
-        "vein_record_trims"
+        "vein_record_trims",
+        "vein_template_history"
       ],
       "policies": [
         {

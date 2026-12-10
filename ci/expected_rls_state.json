@@ -397,8 +397,14 @@
     "vein_enroll_events": [
       "vein_enroll_events_tenant"
     ],
+    "vein_match_events": [
+      "vein_match_events_tenant"
+    ],
     "vein_record_trims": [
       "vein_record_trims_tenant"
+    ],
+    "vein_study_check_events": [
+      "vein_study_check_events_tenant"
     ],
     "vein_templates": [
       "tenant_isolation_vein_templates"
@@ -610,6 +616,12 @@
       "signature": "vein_auth_shots_purge()"
     },
     {
+      "public_can_execute": false,
+      "runtime_role_can_execute": true,
+      "search_path": "alc_api",
+      "signature": "vein_match_events_purge()"
+    },
+    {
       "public_can_execute": true,
       "runtime_role_can_execute": true,
       "search_path": "alc_api",
@@ -620,7 +632,7 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 129,
+  "table_count": 131,
   "tables": [
     {
       "count": 32,
@@ -842,6 +854,35 @@
     {
       "count": 4,
       "names": [
+        "machine_credentials",
+        "vein_auth_shots",
+        "vein_match_events",
+        "vein_study_check_events"
+      ],
+      "policies": [
+        {
+          "command": "ALL",
+          "permissive": true,
+          "roles": [
+            "public"
+          ],
+          "using": "(tenant_id = (NULLIF(current_setting('app.current_tenant_id'::text, true), ''::text))::uuid)",
+          "with_check": "(tenant_id = (NULLIF(current_setting('app.current_tenant_id'::text, true), ''::text))::uuid)"
+        }
+      ],
+      "rls_enabled": true,
+      "rls_forced": false,
+      "runtime_role_can_act_as_owner": false,
+      "runtime_role_privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ]
+    },
+    {
+      "count": 4,
+      "names": [
         "notify_documents",
         "notify_groups",
         "notify_line_configs",
@@ -937,33 +978,6 @@
           ],
           "using": "(tenant_id = (current_setting('app.current_tenant_id'::text))::uuid)",
           "with_check": "(tenant_id = (current_setting('app.current_tenant_id'::text))::uuid)"
-        }
-      ],
-      "rls_enabled": true,
-      "rls_forced": false,
-      "runtime_role_can_act_as_owner": false,
-      "runtime_role_privileges": [
-        "SELECT",
-        "INSERT",
-        "UPDATE",
-        "DELETE"
-      ]
-    },
-    {
-      "count": 2,
-      "names": [
-        "machine_credentials",
-        "vein_auth_shots"
-      ],
-      "policies": [
-        {
-          "command": "ALL",
-          "permissive": true,
-          "roles": [
-            "public"
-          ],
-          "using": "(tenant_id = (NULLIF(current_setting('app.current_tenant_id'::text, true), ''::text))::uuid)",
-          "with_check": "(tenant_id = (NULLIF(current_setting('app.current_tenant_id'::text, true), ''::text))::uuid)"
         }
       ],
       "rls_enabled": true,

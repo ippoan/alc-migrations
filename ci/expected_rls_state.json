@@ -391,6 +391,9 @@
     "vein_device_records": [
       "vein_device_records_tenant"
     ],
+    "vein_device_sync_reports": [
+      "vein_device_sync_reports_tenant"
+    ],
     "vein_enroll_collision_notices": [
       "vein_enroll_collision_notices_tenant"
     ],
@@ -632,10 +635,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 131,
+  "table_count": 132,
   "tables": [
     {
-      "count": 32,
+      "count": 33,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -667,6 +670,7 @@
         "vein_device_exclusions",
         "vein_device_record_history",
         "vein_device_records",
+        "vein_device_sync_reports",
         "vein_enroll_collision_notices",
         "vein_record_trims"
       ],

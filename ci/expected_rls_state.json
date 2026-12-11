@@ -400,8 +400,17 @@
     "vein_enroll_events": [
       "vein_enroll_events_tenant"
     ],
+    "vein_generation_notes": [
+      "vein_generation_notes_tenant"
+    ],
+    "vein_generation_trims": [
+      "vein_generation_trims_tenant"
+    ],
     "vein_match_events": [
       "vein_match_events_tenant"
+    ],
+    "vein_record_generations": [
+      "vein_record_generations_tenant"
     ],
     "vein_record_trims": [
       "vein_record_trims_tenant"
@@ -635,10 +644,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 132,
+  "table_count": 135,
   "tables": [
     {
-      "count": 33,
+      "count": 35,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -672,6 +681,8 @@
         "vein_device_records",
         "vein_device_sync_reports",
         "vein_enroll_collision_notices",
+        "vein_generation_notes",
+        "vein_generation_trims",
         "vein_record_trims"
       ],
       "policies": [
@@ -941,10 +952,11 @@
       ]
     },
     {
-      "count": 2,
+      "count": 3,
       "names": [
         "cam_clip_events",
-        "vein_enroll_events"
+        "vein_enroll_events",
+        "vein_record_generations"
       ],
       "policies": [
         {

@@ -17,6 +17,9 @@ runs:
     - uses: swatinem/rust-cache@v2
       with:
         shared-key: alc-migrations
+        # CI (ci.yml) は同じ shared-key で debug のビルドを保存する。release はその中に無いので、名前を分けないと
+        # 「完全一致 = 保存済み」とみなされて release のビルドが保存されず、毎回ゼロからビルドしていた
+        key: release
 
     - name: Build alc-migrate
       shell: bash

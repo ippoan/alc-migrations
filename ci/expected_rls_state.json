@@ -315,6 +315,9 @@
     "tenko_schedules": [
       "tenant_isolation_tenko_schedules"
     ],
+    "tenko_seat_manager_changes": [
+      "tenko_seat_manager_changes_tenant"
+    ],
     "tenko_sessions": [
       "tenant_isolation_tenko_sessions"
     ],
@@ -644,10 +647,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 135,
+  "table_count": 136,
   "tables": [
     {
-      "count": 35,
+      "count": 36,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -674,6 +677,7 @@
         "tenko_office_sources",
         "tenko_offices",
         "tenko_record_locations",
+        "tenko_seat_manager_changes",
         "tenko_settings",
         "vein_auth_judgments",
         "vein_device_exclusions",

@@ -403,6 +403,9 @@
     "vein_enroll_events": [
       "vein_enroll_events_tenant"
     ],
+    "vein_enroll_reports": [
+      "vein_enroll_reports_tenant"
+    ],
     "vein_generation_notes": [
       "vein_generation_notes_tenant"
     ],
@@ -647,7 +650,7 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 136,
+  "table_count": 137,
   "tables": [
     {
       "count": 36,
@@ -871,10 +874,11 @@
       ]
     },
     {
-      "count": 4,
+      "count": 5,
       "names": [
         "machine_credentials",
         "vein_auth_shots",
+        "vein_enroll_reports",
         "vein_match_events",
         "vein_study_check_events"
       ],

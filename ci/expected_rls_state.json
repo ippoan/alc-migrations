@@ -129,6 +129,9 @@
     "equipment_failures": [
       "tenant_isolation_equipment_failures"
     ],
+    "face_auth_events": [
+      "face_auth_events_tenant"
+    ],
     "file_access_logs": [
       "tenant_isolation"
     ],
@@ -650,7 +653,7 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 137,
+  "table_count": 138,
   "tables": [
     {
       "count": 36,
@@ -874,8 +877,9 @@
       ]
     },
     {
-      "count": 5,
+      "count": 6,
       "names": [
+        "face_auth_events",
         "machine_credentials",
         "vein_auth_shots",
         "vein_enroll_reports",

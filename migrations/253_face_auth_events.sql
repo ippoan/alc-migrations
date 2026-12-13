@@ -4,9 +4,9 @@
 -- vein_enroll_reports と同じく、alc-vein-worker の POST /vein/face-events が 1 回 1 行書き、
 -- GET /vein/auth-log (認証の履歴) に並べ、不一致が続いたとき・登録の結果・毎朝の日報でメールする。
 -- 顔認証は 1:1 だけ (カード・社員番号などで「誰として」始めてから照合する)。照合と登録を 1 表に持つ (kind)。
--- 写真は不一致 (照合が通らずに終わった回) の 1 枚だけを、worker が暗号化して持つ (DB は暗号文だけ。
--- 202 の vein_auth_shots.shot_encrypted と同じ扱い)。通った回の写真は tenko_identity_events にあるので持たない。
--- 90 日で消す (worker の定時実行が呼ぶ vein_match_events_purge に、この表の掃除を足す)。
+-- 写真は新しく持たない。画面が既存の顔写真の置き場 (POST /api/upload/face-photo。点呼・遠隔点呼と同じ) に上げた
+-- URL を photo_url に入れるだけ (写真の消し方は既存の顔写真と同じで、この表では触らない)。
+-- 行は 90 日で消す (worker の定時実行が呼ぶ vein_match_events_purge に、この表の掃除を足す)。
 --
 -- GRANT ON ALL TABLES は既存表のスナップショットなので新表に効かない (忘れると本番で 502)。
 -- alc_api_rt へは 158 の ALTER DEFAULT PRIVILEGES で付くので書かない。
@@ -33,8 +33,8 @@ CREATE TABLE alc_api.face_auth_events (
     reason TEXT NULL CHECK (char_length(reason) <= 32),
     -- その回でいちばん高かった一致度 (cosine。-1〜1。顔が映らないまま終わった回などは NULL)
     best_similarity REAL NULL CHECK (best_similarity BETWEEN -1 AND 1),
-    -- 不一致の回の終わった時点の顔の写真 (JPEG の base64 を worker が暗号化した文字列。復号の鍵は DB に無い)
-    photo_encrypted TEXT NULL,
+    -- 終わった時点の顔の写真の URL (画面が既存の顔写真の置き場に上げたもの。送らなければ NULL)
+    photo_url TEXT NULL,
     -- 照合を呼んだ画面の名前と URL (vein_match_events.screen / page_url と同じ形。249)
     screen TEXT NULL,
     page_url TEXT NULL,

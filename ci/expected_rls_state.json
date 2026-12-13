@@ -315,6 +315,9 @@
     "tenko_records": [
       "tenant_isolation_tenko_records"
     ],
+    "tenko_resume_events": [
+      "tenant_isolation_tenko_resume_events"
+    ],
     "tenko_schedules": [
       "tenant_isolation_tenko_schedules"
     ],
@@ -653,7 +656,7 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 138,
+  "table_count": 139,
   "tables": [
     {
       "count": 36,
@@ -842,7 +845,7 @@
       ]
     },
     {
-      "count": 10,
+      "count": 11,
       "names": [
         "equipment_failures",
         "hub_measurements",
@@ -850,6 +853,7 @@
         "tenko_identity_events",
         "tenko_record_judgments",
         "tenko_records",
+        "tenko_resume_events",
         "tenko_schedules",
         "tenko_sessions",
         "vein_templates",

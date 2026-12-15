@@ -1,5 +1,10 @@
--- 途中で止まった点呼を持つテナントを横断して引く (足すだけ。Refs yhonda-ohishi-alc/alc-app#676)
+-- 点呼の定期のバッチがテナントを横断して引く口を 2 つ (足すだけ。Refs yhonda-ohishi-alc/alc-app#676)
 --
+-- 1. list_tenko_stale_tenants(p_minutes) を足す: 途中で止まった点呼を 1 時間で自動取消するため。
+-- 2. list_it_tenko_pending_tenants() (217) を入れ直す: 毎朝の判定待ちのまとめに、IT点呼 に加えて
+--    遠隔点呼 の判定待ちも入れるため。
+--
+-- 1.
 -- 途中で止まった点呼 (最後の動きから一定時間たった、閉じていないセッション) を、
 -- 定期のバッチ (alc-tenko-worker) が 1 時間で「放置のため取消」にする。
 -- 取消はテナントの transaction の中で RLS 越しに行う。この関数はその対象のテナントの
@@ -24,3 +29,21 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = alc_api AS $$
 $$;
 REVOKE ALL ON FUNCTION alc_api.list_tenko_stale_tenants(integer) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION alc_api.list_tenko_stale_tenants(integer) TO alc_api_app, alc_api_rt;
+
+-- 2. 毎朝の判定待ちのまとめのテナント (217 の入れ直し)。
+-- 遠隔点呼 も、乗務員の側が終わると判定待ち (judgment_pending。195) になり運行管理者の判定を待つので、
+-- 毎朝のまとめに入れる。遠隔点呼 は途中の段でも manager_judgment が NULL なので status で絞る。
+-- IT点呼 は今までどおり status を問わない (管理画面の一覧と同じ)。dev端末の行 (is_dev) は数えない。
+-- 関数名・戻り値・SECURITY DEFINER・search_path・権限は 217 と同じ。
+CREATE OR REPLACE FUNCTION alc_api.list_it_tenko_pending_tenants()
+RETURNS SETOF UUID
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = alc_api AS $$
+    SELECT DISTINCT s.tenant_id
+      FROM alc_api.tenko_sessions s
+     WHERE (s.tenko_method = 'IT点呼'
+            OR (s.tenko_method = '遠隔点呼' AND s.status = 'judgment_pending'))
+       AND s.manager_judgment IS NULL
+       AND s.is_dev = FALSE;
+$$;
+REVOKE ALL ON FUNCTION alc_api.list_it_tenko_pending_tenants() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION alc_api.list_it_tenko_pending_tenants() TO alc_api_app, alc_api_rt;

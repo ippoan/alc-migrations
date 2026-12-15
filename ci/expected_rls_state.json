@@ -568,6 +568,12 @@
       "signature": "list_tenko_overdue_webhook_configs()"
     },
     {
+      "public_can_execute": false,
+      "runtime_role_can_execute": true,
+      "search_path": "alc_api",
+      "signature": "list_tenko_stale_tenants(integer)"
+    },
+    {
       "public_can_execute": true,
       "runtime_role_can_execute": true,
       "search_path": "alc_api",

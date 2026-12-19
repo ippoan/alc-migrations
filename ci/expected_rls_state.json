@@ -189,6 +189,9 @@
     "maintenance_files": [
       "tenant_isolation"
     ],
+    "maintenance_new_vehicle_documents": [
+      "tenant_isolation"
+    ],
     "maintenance_new_vehicle_notify": [
       "tenant_isolation"
     ],
@@ -671,7 +674,7 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 142,
+  "table_count": 143,
   "tables": [
     {
       "count": 36,
@@ -735,7 +738,7 @@
       ]
     },
     {
-      "count": 21,
+      "count": 22,
       "names": [
         "api_tokens",
         "camera_health_logs",
@@ -744,6 +747,7 @@
         "items",
         "maintenance_categories",
         "maintenance_files",
+        "maintenance_new_vehicle_documents",
         "maintenance_new_vehicle_notify",
         "maintenance_new_vehicle_notify_targets",
         "maintenance_new_vehicles",

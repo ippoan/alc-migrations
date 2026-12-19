@@ -1,0 +1,12 @@
+-- LINE WORKS のトークルーム宛ての送信が必ず 404 (`channel_not_found`) になる不具合の修正 (118・119・191・238 と同じ型)
+--
+-- 129 の SECURITY DEFINER 関数 `lookup_lineworks_channel_for_send(id)` は、送信の口 (alc-lineworks の
+-- `/api/internal/lineworks/send`) が tenant の決まる前に呼び、channel の行 id から tenant と bot を引く。
+-- 関数の所有者 (= 表の所有者、NOBYPASSRLS) で動くが、102 で lineworks_channels に `FORCE ROW LEVEL SECURITY` が
+-- 付いているため所有者にも RLS が掛かり、nil の tenant の文脈では行が在っても 0 行になっていた。
+-- 個人宛て (130 の `lookup_notify_recipient_for_send`) は、119 で notify_recipients の FORCE を外してあるので引ける。
+--
+-- FORCE を外すと、所有者として動く SECURITY DEFINER 関数だけが RLS を通らずに引ける (= 129 の本来の意図)。
+-- 実行用ロール (`alc_api_app` / `alc_api_rt`。NOBYPASSRLS、表の所有者ではなく、所有者の資格も取れない) には RLS が
+-- 引き続き掛かるので、普段の tenant ごとの分離は変わらない。
+ALTER TABLE alc_api.lineworks_channels NO FORCE ROW LEVEL SECURITY;

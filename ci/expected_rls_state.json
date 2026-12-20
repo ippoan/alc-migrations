@@ -247,6 +247,12 @@
     "pending_car_inspection_pdfs": [
       "tenant_isolation"
     ],
+    "phone_call_phones": [
+      "phone_call_phones_tenant"
+    ],
+    "phone_calls": [
+      "phone_calls_tenant"
+    ],
     "sso_provider_configs": [
       "tenant_isolation"
     ],
@@ -674,10 +680,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 143,
+  "table_count": 145,
   "tables": [
     {
-      "count": 36,
+      "count": 38,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -689,6 +695,8 @@
         "leave_grants",
         "leave_opening",
         "leave_pages",
+        "phone_call_phones",
+        "phone_calls",
         "tenko_book_entries",
         "tenko_book_shift_overrides",
         "tenko_book_tenko_links",

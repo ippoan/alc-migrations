@@ -41,7 +41,7 @@
 --   * CHECK が「列 = ANY (ARRAY[値, …])」(列 IN (…)) の列 — 許される値の 1 つめ
 --   * それ以外           — 型から作る (text は乱数、uuid は生成、数値は 1、配列は空、…)
 -- 複数の列にまたがる CHECK は上の規則で満たせないので、その表だけ「種」(列と値の指定) を持つ。
--- いま 13 表。表を足して seed の違反が出たら、まず規則で入らないかを考え、だめなら種を足す:
+-- いま 14 表。表を足して seed の違反が出たら、まず規則で入らないかを考え、だめなら種を足す:
 --   * users             — user_has_provider (google_sub / lineworks_id / line_user_id のどれかが要る)
 --   * tenko_schedules   — chk_pre_operation_instruction (規則が選ぶ pre_operation は instruction が要る)
 --   * notify_recipients — at_least_one_messaging_id (lineworks_user_id / line_user_id のどれかが要る)
@@ -56,6 +56,7 @@
 --   * tenko_resume_events — tenko_resume_events_manager_check (規則が選ぶ kind = manager は reason と resumed_by_name が要る)
 --   * phone_calls       — phone_calls_auto_phone_check (規則が選ぶ source = auto は phone_mac が要る)
 --   * phone_call_phones — phone_mac は MAC アドレスの形の CHECK。型から作る乱数では通らない
+--   * phone_book        — number は電話番号の形の CHECK。型から作る乱数では通らない
 --
 -- 例外 (いま在るものを固定しているだけ。足さない):
 --   RLS が無効 (a・b は「全部のテナントの行が見える」、c は「通る」が期待)。
@@ -155,7 +156,8 @@ INSERT INTO chk_rls_seeds (tbl, col, expr) VALUES
     ('tenko_filing_archive_companies', 'arrive_id', 'lpad((random() * 1e15)::bigint::text, 16, ''0'')'),
     ('tenko_resume_events', 'kind',        '''self'''),
     ('phone_calls',       'source',       '''manual'''),
-    ('phone_call_phones', 'phone_mac',    'rtrim(regexp_replace(substr(md5(gen_random_uuid()::text), 1, 12), ''(..)'', ''\1:'', ''g''), '':'')');
+    ('phone_call_phones', 'phone_mac',    'rtrim(regexp_replace(substr(md5(gen_random_uuid()::text), 1, 12), ''(..)'', ''\1:'', ''g''), '':'')'),
+    ('phone_book',        'number',       'lpad((random() * 1e15)::bigint::text, 16, ''0'')');
 
 -- 1 行ぶんの INSERT 文を組む。p_tenant = tenant_id に入れる値、p_parent_tenant = 親の行を探すテナント
 -- (種の行は両方同じ。c の行は tenant_id だけが別)。組めなければ例外 (呼ぶ側が理由として控える)。

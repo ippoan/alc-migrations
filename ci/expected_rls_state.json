@@ -18,6 +18,9 @@
     "bot_configs": [
       "tenant_isolation"
     ],
+    "bp_notify_link_changes": [
+      "bp_notify_link_changes_tenant"
+    ],
     "bp_notify_settings": [
       "bp_notify_settings_tenant"
     ],
@@ -689,13 +692,14 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 148,
+  "table_count": 149,
   "tables": [
     {
-      "count": 41,
+      "count": 42,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
+        "bp_notify_link_changes",
         "bp_notify_settings",
         "cam_camera_devices",
         "cam_clips",

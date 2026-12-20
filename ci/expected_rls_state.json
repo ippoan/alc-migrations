@@ -244,6 +244,9 @@
       "notify_recipients_select",
       "notify_recipients_update"
     ],
+    "office_short_names": [
+      "office_short_names_tenant"
+    ],
     "pending_car_inspection_pdfs": [
       "tenant_isolation"
     ],
@@ -683,10 +686,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 146,
+  "table_count": 147,
   "tables": [
     {
-      "count": 39,
+      "count": 40,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -698,6 +701,7 @@
         "leave_grants",
         "leave_opening",
         "leave_pages",
+        "office_short_names",
         "phone_book",
         "phone_call_phones",
         "phone_calls",

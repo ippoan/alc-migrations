@@ -1,8 +1,8 @@
 use alc_migrations::MIGRATOR;
 
-/// 001〜273。133 は欠番 (rust-alc-api 03e0571 の時点で存在しない)。
+/// 001〜274。133 は欠番 (rust-alc-api 03e0571 の時点で存在しない)。
 fn expected_versions() -> Vec<i64> {
-    (1..=273).filter(|v| *v != 133).collect()
+    (1..=274).filter(|v| *v != 133).collect()
 }
 
 #[test]

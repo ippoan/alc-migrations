@@ -41,7 +41,7 @@
 --   * CHECK が「列 = ANY (ARRAY[値, …])」(列 IN (…)) の列 — 許される値の 1 つめ
 --   * それ以外           — 型から作る (text は乱数、uuid は生成、数値は 1、配列は空、…)
 -- 複数の列にまたがる CHECK は上の規則で満たせないので、その表だけ「種」(列と値の指定) を持つ。
--- いま 15 表。表を足して seed の違反が出たら、まず規則で入らないかを考え、だめなら種を足す:
+-- いま 16 表。表を足して seed の違反が出たら、まず規則で入らないかを考え、だめなら種を足す:
 --   * users             — user_has_provider (google_sub / lineworks_id / line_user_id のどれかが要る)
 --   * tenko_schedules   — chk_pre_operation_instruction (規則が選ぶ pre_operation は instruction が要る)
 --   * notify_recipients — at_least_one_messaging_id (lineworks_user_id / line_user_id のどれかが要る)
@@ -58,6 +58,7 @@
 --   * phone_call_phones — phone_mac は MAC アドレスの形の CHECK。型から作る乱数では通らない
 --   * phone_book        — number は電話番号の形の CHECK。型から作る乱数では通らない
 --   * office_short_names — short_name は 20 文字まで。型から作る乱数 (32 文字) では通らない
+--   * tenko_measurement_marks — tenko_kinds は空にできず (型から作る空の配列では通らない)、規則が選ぶ source = legacy は employee_code が要る
 --
 -- 例外 (いま在るものを固定しているだけ。足さない):
 --   RLS が無効 (a・b は「全部のテナントの行が見える」、c は「通る」が期待)。
@@ -159,7 +160,9 @@ INSERT INTO chk_rls_seeds (tbl, col, expr) VALUES
     ('phone_calls',       'source',       '''manual'''),
     ('phone_call_phones', 'phone_mac',    'rtrim(regexp_replace(substr(md5(gen_random_uuid()::text), 1, 12), ''(..)'', ''\1:'', ''g''), '':'')'),
     ('phone_book',        'number',       'lpad((random() * 1e15)::bigint::text, 16, ''0'')'),
-    ('office_short_names', 'short_name',  '''略称''');
+    ('office_short_names', 'short_name',  '''略称'''),
+    ('tenko_measurement_marks', 'source', '''session'''),
+    ('tenko_measurement_marks', 'tenko_kinds', '''{pre}''');
 
 -- 1 行ぶんの INSERT 文を組む。p_tenant = tenant_id に入れる値、p_parent_tenant = 親の行を探すテナント
 -- (種の行は両方同じ。c の行は tenant_id だけが別)。組めなければ例外 (呼ぶ側が理由として控える)。

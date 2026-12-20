@@ -315,6 +315,9 @@
     "tenko_identity_events": [
       "tenant_isolation_tenko_identity_events"
     ],
+    "tenko_measurement_marks": [
+      "tenko_measurement_marks_tenant"
+    ],
     "tenko_office_carins_bases": [
       "tenko_office_carins_bases_tenant"
     ],
@@ -686,10 +689,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 147,
+  "table_count": 148,
   "tables": [
     {
-      "count": 40,
+      "count": 41,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -714,6 +717,7 @@
         "tenko_filing_archive_companies",
         "tenko_filing_settings",
         "tenko_filings",
+        "tenko_measurement_marks",
         "tenko_office_carins_bases",
         "tenko_office_devices",
         "tenko_office_managers",

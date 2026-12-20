@@ -247,6 +247,9 @@
     "pending_car_inspection_pdfs": [
       "tenant_isolation"
     ],
+    "phone_book": [
+      "phone_book_tenant"
+    ],
     "phone_call_phones": [
       "phone_call_phones_tenant"
     ],
@@ -680,10 +683,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 145,
+  "table_count": 146,
   "tables": [
     {
-      "count": 38,
+      "count": 39,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -695,6 +698,7 @@
         "leave_grants",
         "leave_opening",
         "leave_pages",
+        "phone_book",
         "phone_call_phones",
         "phone_calls",
         "tenko_book_entries",

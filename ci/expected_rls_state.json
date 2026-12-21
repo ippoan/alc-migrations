@@ -213,6 +213,9 @@
     "maintenance_vehicles": [
       "tenant_isolation"
     ],
+    "manager_duty_days": [
+      "manager_duty_days_tenant"
+    ],
     "manager_duty_roster": [
       "manager_duty_roster_tenant"
     ],
@@ -707,10 +710,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 154,
+  "table_count": 155,
   "tables": [
     {
-      "count": 47,
+      "count": 48,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -724,6 +727,7 @@
         "leave_grants",
         "leave_opening",
         "leave_pages",
+        "manager_duty_days",
         "manager_duty_roster",
         "manager_shift_groups",
         "manager_shifts",

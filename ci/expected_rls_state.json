@@ -213,6 +213,12 @@
     "maintenance_vehicles": [
       "tenant_isolation"
     ],
+    "manager_duty_roster": [
+      "manager_duty_roster_tenant"
+    ],
+    "manager_shifts": [
+      "manager_shifts_tenant"
+    ],
     "manager_short_names": [
       "manager_short_names_tenant"
     ],
@@ -698,10 +704,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 151,
+  "table_count": 153,
   "tables": [
     {
-      "count": 44,
+      "count": 46,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -715,6 +721,8 @@
         "leave_grants",
         "leave_opening",
         "leave_pages",
+        "manager_duty_roster",
+        "manager_shifts",
         "manager_short_names",
         "office_short_names",
         "phone_book",

@@ -58,6 +58,7 @@
 --   * phone_call_phones — phone_mac は MAC アドレスの形の CHECK。型から作る乱数では通らない
 --   * phone_book        — number は電話番号の形の CHECK。型から作る乱数では通らない
 --   * office_short_names — short_name は 20 文字まで。型から作る乱数 (32 文字) では通らない
+--   * manager_short_names — short_name は 20 文字まで。型から作る乱数 (32 文字) では通らない
 --   * tenko_measurement_marks — tenko_kinds は空にできず (型から作る空の配列では通らない)、規則が選ぶ source = legacy は employee_code が要る
 --   * bp_notify_link_changes — bp_notify_link_changes_actor_check (user_id か、device_id と seat_manager_id の組が要る)
 --
@@ -162,6 +163,7 @@ INSERT INTO chk_rls_seeds (tbl, col, expr) VALUES
     ('phone_call_phones', 'phone_mac',    'rtrim(regexp_replace(substr(md5(gen_random_uuid()::text), 1, 12), ''(..)'', ''\1:'', ''g''), '':'')'),
     ('phone_book',        'number',       'lpad((random() * 1e15)::bigint::text, 16, ''0'')'),
     ('office_short_names', 'short_name',  '''略称'''),
+    ('manager_short_names', 'short_name', '''略称'''),
     ('tenko_measurement_marks', 'source', '''session'''),
     ('tenko_measurement_marks', 'tenko_kinds', '''{pre}'''),
     ('bp_notify_link_changes', 'user_id',  'gen_random_uuid()');

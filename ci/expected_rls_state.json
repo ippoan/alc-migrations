@@ -213,6 +213,9 @@
     "maintenance_vehicles": [
       "tenant_isolation"
     ],
+    "manager_short_names": [
+      "manager_short_names_tenant"
+    ],
     "measurements": [
       "tenant_isolation_measurements"
     ],
@@ -695,10 +698,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 150,
+  "table_count": 151,
   "tables": [
     {
-      "count": 43,
+      "count": 44,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -712,6 +715,7 @@
         "leave_grants",
         "leave_opening",
         "leave_pages",
+        "manager_short_names",
         "office_short_names",
         "phone_book",
         "phone_call_phones",

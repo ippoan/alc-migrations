@@ -24,6 +24,9 @@
     "bp_notify_settings": [
       "bp_notify_settings_tenant"
     ],
+    "bug_report_lineworks_channels": [
+      "bug_report_lineworks_channels_tenant"
+    ],
     "cam_camera_devices": [
       "cam_camera_devices_tenant"
     ],
@@ -692,15 +695,16 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 149,
+  "table_count": 150,
   "tables": [
     {
-      "count": 42,
+      "count": 43,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
         "bp_notify_link_changes",
         "bp_notify_settings",
+        "bug_report_lineworks_channels",
         "cam_camera_devices",
         "cam_clips",
         "cam_stream_devices",

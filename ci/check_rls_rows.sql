@@ -37,7 +37,11 @@
 -- 行の入れ方 (NOT NULL で既定値の無い列だけを埋める。規則は表に依らない):
 --   * tenant_id          — そのテナント
 --   * 外部キーの列       — 親の表の、同じテナントの行 (親 → 子の順は、入る表が増えなくなるまで繰り返す)。
---                          外部キーは 1 列のものと、(tenant_id, <列>) の複合 (migration 172) のものを見る
+--                          外部キーは 1 列のものと、(tenant_id, <列>) の複合 (migration 172) のものを見る。
+--                          どちらも無ければ、tenant_id と <列> を含む 3 列以上の複合 (manager_duty_days.group_id
+--                          (migration 291) の (tenant_id, office_id, group_id)) を見る。親は同じテナントの
+--                          1 つめの行で、ほかの列 (office_id) とは別に選ぶ。準備で入れる行は表ごとテナントごとに
+--                          1 行なので、同じテナントの親どうしは食い違わない
 --   * CHECK が「列 = ANY (ARRAY[値, …])」(列 IN (…)) の列 — 許される値の 1 つめ
 --   * それ以外           — 型から作る (text は乱数、uuid は生成、数値は 1、配列は空、…)
 -- 複数の列にまたがる CHECK は上の規則で満たせないので、その表だけ「種」(列と値の指定) を持つ。
@@ -205,10 +209,11 @@ BEGIN
                                     AND pa.attnum = k.confkey[array_position(k.conkey, a.attnum)]
                WHERE k.contype = 'f' AND k.conrelid = a.attrelid
                  AND (k.conkey = ARRAY[a.attnum]
-                      OR k.conkey = ARRAY[(SELECT ta.attnum FROM pg_attribute ta
-                                            WHERE ta.attrelid = a.attrelid AND ta.attname = 'tenant_id'
-                                              AND NOT ta.attisdropped), a.attnum])
-               ORDER BY k.oid
+                      OR (a.attnum = ANY (k.conkey)
+                          AND (SELECT ta.attnum FROM pg_attribute ta
+                                WHERE ta.attrelid = a.attrelid AND ta.attname = 'tenant_id'
+                                  AND NOT ta.attisdropped) = ANY (k.conkey)))
+               ORDER BY cardinality(k.conkey) > 2, k.oid
                LIMIT 1
           ) fk ON true
           LEFT JOIN LATERAL (

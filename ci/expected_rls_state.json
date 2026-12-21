@@ -216,6 +216,9 @@
     "manager_duty_roster": [
       "manager_duty_roster_tenant"
     ],
+    "manager_shift_groups": [
+      "manager_shift_groups_tenant"
+    ],
     "manager_shifts": [
       "manager_shifts_tenant"
     ],
@@ -704,10 +707,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 153,
+  "table_count": 154,
   "tables": [
     {
-      "count": 46,
+      "count": 47,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -722,6 +725,7 @@
         "leave_opening",
         "leave_pages",
         "manager_duty_roster",
+        "manager_shift_groups",
         "manager_shifts",
         "manager_short_names",
         "office_short_names",

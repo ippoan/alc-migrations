@@ -93,7 +93,7 @@ jobs:
         run: |
           got=$(cargo run -q --features cli --bin alc-migrate -- --status)
           printf '%s\n' "$got" | tail -n 3
-          test "$(printf '%s\n' "$got" | tail -n 1)" = "pending: 290"
+          test "$(printf '%s\n' "$got" | tail -n 1)" = "pending: 291"
           if cargo run -q --features cli --bin alc-migrate -- --check >/dev/null; then
             echo "--check は未適用が在れば exit 1 のはず"
             exit 1
@@ -115,7 +115,7 @@ jobs:
             got=$(psql -At -F ' | ' -c "SELECT count(*), max(version) FROM alc_api._sqlx_migrations")
           fi
           echo "$got"
-          test "$got" = "290 | 291"
+          test "$got" = "291 | 292"
       - name: table owner
         run: |
           got=$(psql -At -c "SELECT DISTINCT relowner::regrole FROM pg_class WHERE relnamespace = 'alc_api'::regnamespace AND relkind IN ('r', 'p')")
@@ -378,6 +378,10 @@ jobs:
       # 1 transaction で流して ROLLBACK するので、DB には何も残らない
       - name: check notify group IT点呼通知 (268)
         run: psql -v ON_ERROR_STOP=1 -f ci/check_notify_group_it_tenko_name.sql
+      # 携帯の登録 employee_phones と、コードを使い切る関数・identity_method の phone (292) を、実行用ロールから確かめる。
+      # 1 transaction で流して ROLLBACK するので、DB には何も残らない
+      - name: check employee_phones (292)
+        run: psql -v ON_ERROR_STOP=1 -f ci/check_employee_phones.sql
       # テナント分離のポリシーが、実行用ロール alc_api_rt に対して実際の行を止めること。tenant_id を持つ表を
       # カタログから全部引き (表を列挙しない)、テナント 2 つの行を入れて、a. 未設定では読めない /
       # b. 別のテナントの行が見えず自分の行は見える / c. 別のテナントの tenant_id での INSERT が 42501、を確かめる。

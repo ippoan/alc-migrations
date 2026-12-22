@@ -126,6 +126,9 @@
     "employee_health_baselines": [
       "tenant_isolation_health_baselines"
     ],
+    "employee_phones": [
+      "employee_phones_tenant"
+    ],
     "employees": [
       "tenant_isolation_employees"
     ],
@@ -505,6 +508,12 @@
       "public_can_execute": false,
       "runtime_role_can_execute": true,
       "search_path": "alc_api",
+      "signature": "employee_phone_claim(text,text)"
+    },
+    {
+      "public_can_execute": false,
+      "runtime_role_can_execute": true,
+      "search_path": "alc_api",
       "signature": "find_invitation_by_email(text)"
     },
     {
@@ -710,7 +719,7 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 155,
+  "table_count": 156,
   "tables": [
     {
       "count": 48,
@@ -950,8 +959,9 @@
       ]
     },
     {
-      "count": 6,
+      "count": 7,
       "names": [
+        "employee_phones",
         "face_auth_events",
         "machine_credentials",
         "vein_auth_shots",

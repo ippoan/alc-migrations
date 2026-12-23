@@ -75,6 +75,12 @@
     "communication_items": [
       "communication_items_tenant"
     ],
+    "company_phone_events": [
+      "company_phone_events_tenant"
+    ],
+    "company_phones": [
+      "company_phones_tenant"
+    ],
     "device_registration_requests": [
       "device_reg_delete",
       "device_reg_insert",
@@ -725,10 +731,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 158,
+  "table_count": 160,
   "tables": [
     {
-      "count": 50,
+      "count": 52,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -738,6 +744,8 @@
         "cam_camera_devices",
         "cam_clips",
         "cam_stream_devices",
+        "company_phone_events",
+        "company_phones",
         "leave_alerts",
         "leave_grants",
         "leave_opening",

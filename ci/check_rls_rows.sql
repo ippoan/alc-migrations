@@ -68,6 +68,8 @@
 --   * tenko_measurement_marks — tenko_kinds は空にできず (型から作る空の配列では通らない)、規則が選ぶ source = legacy は employee_code が要る
 --   * bp_notify_link_changes — bp_notify_link_changes_actor_check (user_id か、device_id と seat_manager_id の組が要る)
 --   * employee_phones   — code_hash は 64 桁の hex の形の CHECK。型から作る乱数 (32 文字) では通らない
+--   * company_phones    — device_key は 64 桁の hex の形の CHECK。型から作る乱数 (32 文字) では通らない
+--   * company_phone_events — kind は決まった語だけの CHECK
 --
 -- 例外 (いま在るものを固定しているだけ。足さない):
 --   RLS が無効 (a・b は「全部のテナントの行が見える」、c は「通る」が期待)。
@@ -176,7 +178,9 @@ INSERT INTO chk_rls_seeds (tbl, col, expr) VALUES
     ('tenko_measurement_marks', 'source', '''session'''),
     ('tenko_measurement_marks', 'tenko_kinds', '''{pre}'''),
     ('bp_notify_link_changes', 'user_id',  'gen_random_uuid()'),
-    ('employee_phones',   'code_hash',    'md5(gen_random_uuid()::text) || md5(gen_random_uuid()::text)');
+    ('employee_phones',   'code_hash',    'md5(gen_random_uuid()::text) || md5(gen_random_uuid()::text)'),
+    ('company_phones',    'device_key',   'md5(gen_random_uuid()::text) || md5(gen_random_uuid()::text)'),
+    ('company_phone_events', 'kind',      '''connected''');
 
 -- 1 行ぶんの INSERT 文を組む。p_tenant = tenant_id に入れる値、p_parent_tenant = 親の行を探すテナント
 -- (種の行は両方同じ。c の行は tenant_id だけが別)。組めなければ例外 (呼ぶ側が理由として控える)。

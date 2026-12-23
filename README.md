@@ -118,5 +118,27 @@ PR を出す前に branch で CI を流す (PR は緑になると自動でマー
 実 DB の replay job まで走るので、手元の DB は要らない (この経路では safety と auto-merge は動かない)。
 `--ref main` では流さない (main への push の run と同じ concurrency の group になり、片方が止まる)。branch を指定して使う。
 
+## migration の外で済ませてある設定 (Supabase のプロジェクト全体)
+
+migration を流す `alc_api_app` は `CREATEROLE` を持たないので、ほかのロールの設定は migration では変えられない。次は Supabase の SQL Editor で直接流した (`alc_api` の表・権限には触らない。CI・staging の DB には無い)。
+
+### 2026-12-23: Data API を無効にしたまま、PostgREST のエラーのログを止める
+
+Data API を無効にしても PostgREST は動き続け、実在しない schema `pg_pgrst_no_exposed_schemas` を約 32 秒おきに読みに行って `3F000` を残す (1 日 約 2,700 件)。害は無いが本物のエラーが埋もれるので、[Supabase の案内](https://supabase.com/docs/guides/troubleshooting/schema-pg_pgrst_no_exposed_schemas-does-not-exist)どおり空の schema を読ませた。
+
+```sql
+create schema pgrst_no_exposed_schemas;
+alter role authenticator set pgrst.db_schemas = 'pgrst_no_exposed_schemas';
+notify pgrst;
+```
+
+- **`pgrst_no_exposed_schemas` の中には何も作らない** (PostgREST が外に見せる schema なので)
+- Data API を有効にするときは、**その前に**元へ戻す:
+
+```sql
+alter role authenticator reset pgrst.db_schemas;
+notify pgrst;
+```
+
 ## License
 MIT

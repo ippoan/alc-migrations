@@ -381,6 +381,9 @@
     "tenko_settings": [
       "tenko_settings_tenant"
     ],
+    "tenko_sheet_office_runs": [
+      "tenko_sheet_office_runs_tenant"
+    ],
     "tenko_sheet_runs": [
       "tenko_sheet_runs_tenant"
     ],
@@ -722,10 +725,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 157,
+  "table_count": 158,
   "tables": [
     {
-      "count": 49,
+      "count": 50,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -766,6 +769,7 @@
         "tenko_record_locations",
         "tenko_seat_manager_changes",
         "tenko_settings",
+        "tenko_sheet_office_runs",
         "tenko_sheet_runs",
         "vein_auth_judgments",
         "vein_device_exclusions",

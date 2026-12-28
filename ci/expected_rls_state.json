@@ -333,6 +333,9 @@
     "tenko_consignments": [
       "tenko_consignments_tenant"
     ],
+    "tenko_employee_instructions": [
+      "tenko_employee_instructions_tenant"
+    ],
     "tenko_filing_archive_companies": [
       "tenko_filing_archive_companies_tenant"
     ],
@@ -731,10 +734,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 160,
+  "table_count": 161,
   "tables": [
     {
-      "count": 52,
+      "count": 53,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -765,6 +768,7 @@
         "tenko_companies",
         "tenko_company_filing_settings",
         "tenko_consignments",
+        "tenko_employee_instructions",
         "tenko_filing_archive_companies",
         "tenko_filing_settings",
         "tenko_filings",

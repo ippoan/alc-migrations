@@ -289,6 +289,9 @@
     "phone_calls": [
       "phone_calls_tenant"
     ],
+    "seat_alarm_deliveries": [
+      "seat_alarm_deliveries_tenant"
+    ],
     "sso_provider_configs": [
       "tenant_isolation"
     ],
@@ -737,10 +740,10 @@
     "count": 12,
     "runtime_role_usage_missing": []
   },
-  "table_count": 162,
+  "table_count": 163,
   "tables": [
     {
-      "count": 54,
+      "count": 55,
       "names": [
         "biometric_consent_exclusions",
         "biometric_consents",
@@ -765,6 +768,7 @@
         "phone_book",
         "phone_call_phones",
         "phone_calls",
+        "seat_alarm_deliveries",
         "tenko_book_entries",
         "tenko_book_shift_overrides",
         "tenko_book_tenko_links",
